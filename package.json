@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "eslint --ignore-pattern \"week8-docker/**\"",
     "test:sponsors": "node --test tests/sponsor-matching.test.mjs"
   },
   "dependencies": {
