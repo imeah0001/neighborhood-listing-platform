@@ -1,0 +1,69 @@
+- link "Skip to main content":
+  - /url: "#main-content"
+- banner:
+  - paragraph: Neighborhood Listing Platform
+  - heading "Featured Real Estate" [level=1]
+  - paragraph: Find properties and discover local community partners.
+  - paragraph: CIS 3610 educational demonstration — fictional listings.
+- main:
+  - search "Property search filters":
+    - text: Min Price
+    - combobox "Min Price":
+      - option "Any price" [selected]
+      - option "$750,000"
+      - option "$1,000,000"
+      - option "$2,000,000"
+    - text: Property Type
+    - combobox "Property Type":
+      - option "All types" [selected]
+      - option "Single-family"
+      - option "Condo"
+      - option "Townhouse"
+    - button "Apply Filters"
+  - complementary "Sponsored Content":
+    - paragraph: Sponsored Partner
+    - heading "Pacific Coast Mortgage" [level=2]
+    - paragraph: Explore home financing options with our fictional demonstration partner.
+    - 'link "Learn more (opens in a new tab): Pacific Coast Mortgage"':
+      - /url: /api/sponsors/2/click
+      - text: Learn more (opens in a new tab)
+  - region "Property Listings":
+    - heading "Property Listings" [level=2]
+    - status: Showing 3 properties matching your filter
+    - article:
+      - img "Illustrative exterior of a modern home"
+      - paragraph: $1,250,000
+      - heading "Mid-Century Modern Villa" [level=3]
+      - text: 1428 Elm Avenue, Pasadena, CA 91104
+      - list:
+        - listitem: 3 beds
+        - listitem: 2 baths
+        - listitem: 2,100 sqft
+      - paragraph: single-family
+      - 'button "Save favorite: 1428 Elm Avenue"': Save favorite
+    - article:
+      - img "Illustrative loft interior"
+      - paragraph: $789,000
+      - heading "Downtown High-Rise Loft" [level=3]
+      - text: 400 South Spring Street, Los Angeles, CA 90013
+      - list:
+        - listitem: 1 beds
+        - listitem: 1 baths
+        - listitem: 950 sqft
+      - paragraph: condo
+      - 'button "Save favorite: 400 South Spring Street"': Save favorite
+    - article:
+      - img "Illustrative exterior of a family home"
+      - paragraph: $915,000
+      - heading "Craftsman Family Residence" [level=3]
+      - text: 2214 Raymond Avenue, Long Beach, CA 90806
+      - list:
+        - listitem: 4 beds
+        - listitem: 3 baths
+        - listitem: 2,450 sqft
+      - paragraph: single-family
+      - 'button "Save favorite: 2214 Raymond Avenue"': Save favorite
+- contentinfo: CIS 3610 | Neighborhood Listing Platform
+PASS: Accessible headings, filters, listings and sponsor link.
+PASS: Favorite button exposes its selected state.
+Manual VoiceOver test: not performed.
