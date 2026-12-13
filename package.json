@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:sponsors": "node --test tests/sponsor-matching.test.mjs"
   },
   "dependencies": {
     "ajv": "^8.20.0",

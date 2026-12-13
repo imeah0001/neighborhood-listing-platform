@@ -1,0 +1,43 @@
+
+> neighborhood-listing-platform@0.1.0 test:sponsors
+> node --test tests/sponsor-matching.test.mjs
+
+(node:33513) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/cashflow/neighborhood-listing-platform/src/lib/sponsor-matching.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/cashflow/neighborhood-listing-platform/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[32m✔ Exact ZIP wins over nearby ZIP [90m(1.058792ms)[39m[39m
+[32m✔ Nearby ZIP is eligible [90m(0.123125ms)[39m[39m
+[32m✔ Higher tier wins [90m(0.106958ms)[39m[39m
+[32m✔ Shorter distance wins equal tier [90m(0.705291ms)[39m[39m
+[32m✔ Fewer impressions wins equal rank [90m(0.115583ms)[39m[39m
+[32m✔ Stable ID resolves complete tie [90m(0.104334ms)[39m[39m
+[32m✔ Selection is independent of input order [90m(0.090417ms)[39m[39m
+[32m✔ Daily impression cap excludes sponsor [90m(0.073792ms)[39m[39m
+[32m✔ Distance outside radius is excluded [90m(0.094459ms)[39m[39m
+[32m✔ Two-mile boundary is accepted [90m(0.178958ms)[39m[39m
+[32m✔ Empty candidates trigger house fallback [90m(0.089583ms)[39m[39m
+[32m✔ Wrong placement is rejected [90m(0.08725ms)[39m[39m
+[32m✔ Approved HTTPS destination passes [90m(0.059083ms)[39m[39m
+[32m✔ Reject unsafe URL: javascript:alert(1) [90m(0.634917ms)[39m[39m
+[32m✔ Reject unsafe URL: http:// [90m(0.078542ms)[39m[39m
+[32m✔ Reject unsafe URL: http://example.com [90m(0.047208ms)[39m[39m
+[32m✔ Reject unsafe URL: https://127.0.0.1 [90m(0.056625ms)[39m[39m
+[32m✔ Reject unsafe URL: https://example.com.evil.test [90m(0.05ms)[39m[39m
+[32m✔ Reject unsafe URL: https://example.com@evil.test [90m(0.040791ms)[39m[39m
+[32m✔ Reject unsafe URL: https://evil.test [90m(0.040041ms)[39m[39m
+[32m✔ Reject unsafe URL: https://user:password@example.com [90m(0.039916ms)[39m[39m
+[32m✔ Unsafe sponsor triggers fallback [90m(0.057292ms)[39m[39m
+[32m✔ Reject malformed URL: " https://example.com/shop" [90m(0.050083ms)[39m[39m
+[32m✔ Reject malformed URL: "https://example.com/shop\t" [90m(0.039792ms)[39m[39m
+[32m✔ Reject malformed URL: "https://exam\nple.com/shop" [90m(0.033084ms)[39m[39m
+[32m✔ Reject malformed URL: "https://example.com\\shop" [90m(0.030834ms)[39m[39m
+[32m✔ Canvas audit dataset selects Sponsor C [90m(0.084416ms)[39m[39m
+[34mℹ tests 27[39m
+[34mℹ suites 0[39m
+[34mℹ pass 27[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 130.683375[39m

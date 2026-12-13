@@ -1,0 +1,19 @@
+Supabase SQL Editor - observed results, December 12, 2026
+
+01 - Active approved campaign: PASS
+02 - Inactive campaign excluded: PASS
+03 - Expired campaign excluded: PASS
+04 - Future campaign excluded: PASS
+05 - Inclusive date boundaries: PASS
+06 - Wrong placement excluded: PASS
+07 - Impression cap enforced: PASS
+08 - Anonymous direct telemetry access denied: PASS
+
+09 - Query execution plan: generated successfully.
+Visible top-level plan excerpt:
+Nested Loop (cost=22.66..47.93 rows=1 width=189)
+(actual time=0.148..0.210 ...)
+
+This file transcribes observed SQL Editor screenshots.
+The full reproducible SQL is tests/lab6-database.sql.
+All temporary database test changes were rolled back.

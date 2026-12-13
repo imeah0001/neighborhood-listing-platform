@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ContextualSponsor from "./ContextualSponsor";
 
 interface Listing {
   id: string;
@@ -104,6 +105,7 @@ export default function DatabasePropertyExplorer() {
                   })}/mo
                 </p>
                 <p className="mt-4 text-slate-700">{property.description}</p>
+                  <ContextualSponsor key={property.id} propertyId={property.id} />
               </article>
             ))}
           </div>
