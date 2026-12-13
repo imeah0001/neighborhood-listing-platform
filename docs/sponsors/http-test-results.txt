@@ -1,0 +1,51 @@
+
+Predictable selection: Eastside Market: PASS
+HTTP 200
+{"sponsor":{"id":"30000000-0000-4000-8000-000000000002","name":"Eastside Market","description":"Fictional neighborhood sponsor.","disclosure":"Sponsored Partner","clickUrl":"/api/sponsors/click?propertyId=10000000-0000-4000-8000-000000000001&sponsorId=30000000-0000-4000-8000-000000000002"},"fallback":null}
+
+Predictable selection: Cedar Bookshop: PASS
+HTTP 200
+{"sponsor":{"id":"30000000-0000-4000-8000-000000000003","name":"Cedar Bookshop","description":"Fictional neighborhood sponsor.","disclosure":"Sponsored Partner","clickUrl":"/api/sponsors/click?propertyId=10000000-0000-4000-8000-000000000003&sponsorId=30000000-0000-4000-8000-000000000003"},"fallback":null}
+
+Predictable selection: Sunset Bakery: PASS
+HTTP 200
+{"sponsor":{"id":"30000000-0000-4000-8000-000000000005","name":"Sunset Bakery","description":"Fictional neighborhood sponsor.","disclosure":"Sponsored Partner","clickUrl":"/api/sponsors/click?propertyId=10000000-0000-4000-8000-000000000004&sponsorId=30000000-0000-4000-8000-000000000005"},"fallback":null}
+
+Private property returns house fallback: PASS
+HTTP 200
+{"sponsor":null,"fallback":"Explore your neighborhood and support local businesses."}
+
+Invalid property ID rejected: PASS
+HTTP 400
+{"error":"Invalid property ID."}
+
+Approved destination redirect: PASS
+HTTP 302
+Location: https://example.com/eastside-market
+
+
+Pending sponsor redirect rejected: PASS
+HTTP 404
+{"error":"Sponsor unavailable."}
+
+Unsafe destination injection rejected: PASS
+HTTP 400
+{"error":"Unsafe sponsor destination."}
+
+Eligible impression recorded: PASS
+HTTP 201
+{"recorded":true}
+
+Pending sponsor impression denied: PASS
+HTTP 409
+{"recorded":false}
+
+Invalid impression rejected: PASS
+HTTP 400
+{"error":"Invalid impression."}
+
+Duplicate redirect parameter rejected: PASS
+HTTP 400
+{"error":"Invalid sponsor request."}
+
+FINAL RESULT: 12/12 tests passed

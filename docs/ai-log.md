@@ -205,3 +205,53 @@ See docs/discovery/ai-theme-audit.md,
 docs/discovery/interview-guide.md,
 docs/discovery/user-stories.md, and
 docs/discovery/acceptance-criteria.md.
+
+## Lab 6 - ChatGPT and Gemini Collaboration
+
+### ChatGPT
+
+Prompt: Build and adversarially test a deterministic contextual
+sponsor selector using campaign approval, active dates,
+placement, ZIP proximity, impression caps, fallback, safe URLs
+and accessible disclosure without user profiling.
+
+Useful output: SQL eligibility function, pure matching function,
+database tests, HTTP tests, safe redirect implementation,
+privacy-conscious impression events and disclosure component.
+
+Verification: unit tests, live HTTP requests, Supabase SQL
+tests, ESLint and production build.
+
+### Gemini / Google AI Studio
+
+Prompt: Act as an adversarial tester for this Lab 6 contextual
+sponsor matching engine. Review dates, ZIP eligibility, ties,
+inactive sponsors, impression caps, unsafe URLs, fallback and
+accessibility. Recommend fixes and edge-case tests.
+Do not propose user profiling.
+
+Accepted recommendations:
+- Reject malformed URLs and control characters.
+- Reject duplicate redirect parameters.
+- Recheck candidate eligibility before redirecting.
+- Use stable code-unit sponsor ID comparison.
+- Align accessible names with visible link text.
+- Improve focus styling and loading announcements.
+- Key sponsor components by property ID.
+
+Deferred recommendations:
+- Server-only impression RPC and signed impression tokens.
+- Production-scale indexing and concurrency testing.
+- Explicit UTC date alignment and numeric normalization.
+- Multi-campaign schema expansion.
+- Complete accessibility testing.
+
+These were deferred to avoid introducing privileged credentials
+and unverified infrastructure changes into the class prototype.
+
+Final verification: 27 unit tests, 12 live HTTP tests and
+8 database tests passed. Production build passed.
+
+AI-assisted implementation and review are disclosed.
+
+Implementation commit: 4a3da18e9b787558278001df921923d820fcb81a
