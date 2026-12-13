@@ -1,0 +1,14 @@
+PASS: /api/health HTTP 200
+PASS: /api/properties HTTP 200
+PASS: /api/properties?minPrice=1000000 HTTP 200
+PASS: /api/properties?propertyType=condo HTTP 200
+PASS: /api/properties?minPrice=99999999 HTTP 200
+PASS: /api/properties?minPrice=-500 HTTP 400
+PASS: /api/properties?minPrice=invalid HTTP 400
+PASS: /api/properties?propertyType=invalid HTTP 400
+PASS: /api/sponsors HTTP 200
+PASS: /api/sponsors?zip=91104 HTTP 200
+PASS: /api/sponsors?zip=00000 HTTP 200
+PASS: /api/sponsors?zip=invalid HTTP 400
+PASS: /api/sponsors/1/click HTTP 302
+ALL 13 API TESTS PASSED

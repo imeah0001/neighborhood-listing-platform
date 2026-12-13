@@ -1,0 +1,20 @@
+NAME                    IMAGE                 COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+week8-docker-api-1      week8-docker-api      "docker-entrypoint.s…"   api       2 minutes ago   Up 2 minutes (healthy)   127.0.0.1:3001->3001/tcp
+week8-docker-client-1   week8-docker-client   "/docker-entrypoint.…"   client    2 minutes ago   Up 2 minutes             127.0.0.1:8080->80/tcp
+week8-docker-db-1       postgres:17-alpine    "docker-entrypoint.s…"   db        2 minutes ago   Up 2 minutes (healthy)   5432/tcp
+{"status":"ok","database":"connected"}
+[{"id":1,"name":"Example Oak Apartments","city":"Los Angeles","bedrooms":2,"rent":2400},{"id":2,"name":"Example Garden Studio","city":"Pasadena","bedrooms":0,"rent":1600}]
+[{"id":1,"name":"Example Neighborhood Cafe","city":"Los Angeles","category":"Food and drink","active":true},{"id":2,"name":"Example Moving Company","city":"Pasadena","category":"Moving services","active":true}]
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0   793    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+HTTP/1.1 200 OK
+Server: nginx/1.30.9
+Date: Sun, 13 Dec 2026 06:38:24 GMT
+Content-Type: text/html
+Content-Length: 793
+Last-Modified: Sun, 13 Dec 2026 06:35:37 GMT
+Connection: keep-alive
+ETag: "6b1e3cb9-319"
+Accept-Ranges: bytes
+

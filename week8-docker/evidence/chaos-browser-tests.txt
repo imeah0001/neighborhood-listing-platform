@@ -1,0 +1,15 @@
+
+Running 2 tests using 1 worker
+
+ Container week8-docker-db-1  Stopping
+ Container week8-docker-db-1  Stopped
+ Container week8-docker-db-1  Starting
+ Container week8-docker-db-1  Started
+PASS: Database restored without browser reload.
+PASS: No unhandled browser errors.
+  ✓  1 chaos/resilience.spec.ts:22:1 › database outage and keyboard recovery (2.1s)
+PASS: Fallback preserves 16:9 ratio and alt text.
+Original image URL restored.
+  ✓  2 chaos/resilience.spec.ts:82:1 › database image corruption and fallback (1.1s)
+
+  2 passed (4.4s)

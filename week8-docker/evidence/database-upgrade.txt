@@ -1,0 +1,7 @@
+ listing_key |            name            |  price  | property_type 
+-------------+----------------------------+---------+---------------
+ prop-101    | Mid-Century Modern Villa   | 1250000 | single-family
+ prop-102    | Downtown High-Rise Loft    |  789000 | condo
+ prop-103    | Craftsman Family Residence |  915000 | single-family
+(3 rows)
+

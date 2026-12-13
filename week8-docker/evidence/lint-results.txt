@@ -1,0 +1,4 @@
+
+> week8-docker@1.0.0 lint
+> eslint api/server.js api/syncWorker.js client/src
+
