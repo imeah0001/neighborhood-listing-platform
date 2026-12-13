@@ -1,0 +1,3 @@
+PASS: Job retained in failed queue
+Attempts: 3
+Reason: RESO HTTP 500

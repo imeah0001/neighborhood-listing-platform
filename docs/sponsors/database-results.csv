@@ -1,0 +1,52 @@
+test,result
+01 - Active approved campaign,PASS
+02 - Inactive campaign excluded,PASS
+03 - Expired campaign excluded,PASS
+04 - Future campaign excluded,PASS
+05 - Inclusive date boundaries,PASS
+06 - Wrong placement excluded,PASS
+07 - Impression cap enforced,PASS
+08 - Anonymous direct telemetry access denied,PASS
+09 - Query execution plan,"Nested Loop  (cost=22.66..47.93 rows=1 width=189) (actual time=0.148..0.210 rows=5 loops=1)
+  Buffers: shared hit=37 dirtied=1
+  ->  Nested Loop Left Join  (cost=0.45..25.69 rows=1 width=260) (actual time=0.084..0.125 rows=5 loops=1)
+        Filter: ((c.zip_code = p.zip_code) OR (z.distance_miles <= '2'::numeric))
+        Buffers: shared hit=32
+        ->  Nested Loop  (cost=0.30..23.31 rows=1 width=228) (actual time=0.065..0.093 rows=5 loops=1)
+              Buffers: shared hit=24
+              ->  Nested Loop  (cost=0.16..20.93 rows=1 width=196) (actual time=0.045..0.063 rows=5 loops=1)
+                    Buffers: shared hit=14
+                    ->  Seq Scan on sponsors s  (cost=0.00..16.12 rows=2 width=80) (actual time=0.018..0.020 rows=7 loops=1)
+                          Filter: (status = 'active'::text)
+                          Buffers: shared hit=1
+                    ->  Memoize  (cost=0.16..2.39 rows=1 width=116) (actual time=0.005..0.005 rows=1 loops=7)
+                          Cache Key: s.id
+                          Cache Mode: logical
+                          Hits: 0  Misses: 7  Evictions: 0  Overflows: 0  Memory Usage: 2kB
+                          Buffers: shared hit=13
+                          ->  Index Scan using sponsor_campaigns_pkey on sponsor_campaigns c  (cost=0.15..2.38 rows=1 width=116) (actual time=0.004..0.004 rows=1 loops=7)
+                                Index Cond: (sponsor_id = s.id)
+                                Filter: (active AND (status = 'approved'::text) AND (placement = 'property-card'::text) AND (CURRENT_DATE >= start_date) AND (CURRENT_DATE <= end_date))
+                                Rows Removed by Filter: 0
+                                Buffers: shared hit=13
+              ->  Index Scan using properties_pkey on properties p  (cost=0.15..2.37 rows=1 width=32) (actual time=0.005..0.005 rows=1 loops=5)
+                    Index Cond: (id = '10000000-0000-4000-8000-000000000001'::uuid)
+                    Filter: (status = 'approved'::text)
+                    Buffers: shared hit=10
+        ->  Index Scan using sponsor_zip_neighbors_pkey on sponsor_zip_neighbors z  (cost=0.15..2.37 rows=1 width=96) (actual time=0.005..0.005 rows=1 loops=5)
+              Index Cond: ((property_zip = p.zip_code) AND (sponsor_zip = c.zip_code))
+              Buffers: shared hit=8
+  ->  Subquery Scan on i  (cost=22.20..22.23 rows=1 width=8) (actual time=0.016..0.016 rows=1 loops=5)
+        Filter: (i.total < c.daily_cap)
+        Buffers: shared hit=5 dirtied=1
+        ->  Aggregate  (cost=22.20..22.21 rows=1 width=8) (actual time=0.015..0.015 rows=1 loops=5)
+              Buffers: shared hit=5 dirtied=1
+              ->  Seq Scan on sponsor_impressions e  (cost=0.00..22.20 rows=1 width=0) (actual time=0.013..0.014 rows=1 loops=5)
+                    Filter: ((sponsor_id = c.sponsor_id) AND (created_at >= date_trunc('day'::text, now(), 'UTC'::text)))
+                    Rows Removed by Filter: 2
+                    Buffers: shared hit=5 dirtied=1
+Planning:
+  Buffers: shared hit=414
+Planning Time: 4.035 ms
+Execution Time: 0.650 ms
+"

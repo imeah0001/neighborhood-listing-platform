@@ -1,0 +1,52 @@
+=== CONTAINER STATUS ===
+NAME                    IMAGE                 COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+week8-docker-api-1      week8-docker-api      "docker-entrypoint.s…"   api       28 seconds ago   Up 11 seconds (healthy)   127.0.0.1:3001->3001/tcp
+week8-docker-client-1   week8-docker-client   "nginx -g 'daemon of…"   client    18 seconds ago   Up 5 seconds (healthy)    80/tcp, 127.0.0.1:8080->8080/tcp
+week8-docker-db-1       postgres:17-alpine    "docker-entrypoint.s…"   db        29 seconds ago   Up 17 seconds (healthy)   5432/tcp
+week8-docker-redis-1    redis:7-alpine        "docker-entrypoint.s…"   redis     29 seconds ago   Up 17 seconds (healthy)   6379/tcp
+=== NON-ROOT VERIFICATION ===
+node
+nginx
+=== SECURITY HEADERS ===
+HTTP/1.1 200 OK
+Content-Security-Policy: default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Origin-Agent-Cluster: ?1
+Referrer-Policy: no-referrer
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+X-DNS-Prefetch-Control: off
+X-Download-Options: noopen
+X-Frame-Options: SAMEORIGIN
+X-Permitted-Cross-Domain-Policies: none
+X-XSS-Protection: 0
+RateLimit-Policy: 100;w=900
+RateLimit-Limit: 100
+RateLimit-Remaining: 99
+RateLimit-Reset: 900
+Content-Type: application/json; charset=utf-8
+Content-Length: 1160
+ETag: W/"488-CE1Kfjmj23iF9xkN3fvVuhL2OnY"
+Date: Sun, 13 Dec 2026 06:46:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+=== SECURITY TESTS ===
+PASS: /api/properties HTTP 200
+PASS: Helmet security headers
+PASS: /api/properties HTTP 403
+PASS: /api/properties HTTP 200
+PASS: Allowed CORS origin
+PASS: /api/properties?minPrice=-500 HTTP 400
+PASS: /api/properties?propertyType=invalid HTTP 400
+PASS: /api/admin/status HTTP 401
+PASS: /api/admin/status HTTP 200
+PASS: /api/admin/status HTTP 413
+PASS: Strict admin rate limiting
+PASS: Public API rate limiting
+Requests blocked: 18
+Final request status: 429
+ALL SECURITY SMOKE CHECKS PASSED
+=== TRACKED ENV FILE CHECK ===
+=== WEEK 8 ENV HISTORY CHECK ===

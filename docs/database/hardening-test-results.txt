@@ -1,0 +1,8 @@
+Approved listings: HTTP 200 - PASS
+[{"id":"10000000-0000-4000-8000-000000000001","title":"Maple Court Apartments","status":"approved"}]
+
+Private draft: HTTP 200 - PASS
+[]
+
+Protected owner identifier: HTTP 401 - PASS
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.properties TO anon;","message":"permission denied for table properties"}

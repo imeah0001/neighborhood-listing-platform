@@ -1,0 +1,10 @@
+services:
+  api:
+    ports: !reset []
+    restart: unless-stopped
+  client:
+    restart: unless-stopped
+  db:
+    restart: unless-stopped
+  redis:
+    restart: unless-stopped

@@ -1,0 +1,3 @@
+First retry delay (ms): 2118
+Second retry delay (ms): 4024
+PASS: Exponential retry backoff

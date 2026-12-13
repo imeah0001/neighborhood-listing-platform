@@ -1,0 +1,2 @@
+PASS: properties restored with identical data
+PASS: sponsors restored with identical data
